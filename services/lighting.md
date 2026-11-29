@@ -29,6 +29,8 @@ The ambient light is directional. Surfaces facing up get a sky-tinted share of i
 
 `Technology` picks the model behind that behavior. `Compatibility` renders the older flat lighting, where the ambient term never varies by surface orientation, and `Dynamic` is the directional look described here. Places saved before this property existed open as `Dynamic`.
 
+Emissive surfaces are separate from local lights. Setting a part's `Material` to `Enum.Material.Neon` makes that part's own surface glow with a fixed multiple of its color and does not add any light to the scene. It neither casts light onto neighbors nor counts toward the dynamic light slots. With `Dynamic`, Neon feeds the bloom post-processing for a halo; with `Compatibility`, it produces no halo. Neon emission is independent of `Brightness`, `Ambient`, `OutdoorAmbient`, `ClockTime`, `GlobalShadows`, and `CastShadow`. `PointLight`, `SpotLight`, and `SurfaceLight` are real lights that illuminate surfaces; Neon only brightens its own surface. A dark Neon part is still visible.
+
 An invalid `TimeOfDay` string is ignored, and the clock keeps its previous time. No error is raised, so a typo shows up as a time that never changes.
 
 ## Methods

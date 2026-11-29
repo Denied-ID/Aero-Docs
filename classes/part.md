@@ -37,12 +37,16 @@ A Sphere uses its X value for all three axes. A Cylinder uses X for both X and Z
 | Reflectance | number | How mirror-like the surface is. Not clamped. |
 | Metallic | number | Clamped from 0 to 1. |
 | Roughness | number | Clamped from 0 to 1. |
-| Material | Enum.Material | The surface material, by enum item, name, or number. |
+| Material | Enum.Material | The surface material, by enum item, name, or number. `Enum.Material.Neon` (288) makes the part emissive; every other value renders the standard lit path. See Neon emission below. |
 | Shape | Enum.PartType | The primitive shape. Also takes the strings `Block`, `Ball`, `Sphere`, `Cylinder`, `Wedge`, and `CornerWedge`. |
 
 `BrickColor` is only a view of `Color`. The part stores channels, not a palette number, so two palette colors with the same channels are indistinguishable when read back.
 
 `Shape` prefers the strings. The enum values for `Ball` and `Cylinder` are numbered differently from the stored shapes, so `Enum.PartType.Cylinder` gives you a sphere and `Enum.PartType.Ball` gives you a cylinder. [Enum](../globals/enum.md) holds the full list.
+
+### Neon emission
+
+Setting `Material` to `Enum.Material.Neon` (288) emits a fixed amount of light from the part's surface. The emission is a fixed multiple of the part's resolved color and surface tint, with no intensity property, and it is independent of the sun, ambient light, `CastShadow`, and any `PointLight`, `SpotLight`, or `SurfaceLight`. A Neon part stays visible in full darkness and uses none of the 16 dynamic light slots. Emission is proportional to opacity, so transparency still applies, and it honors face textures. With the `Dynamic` lighting technology, emission feeds the bloom post-processing for a halo; with `Compatibility`, emission is shaded to match `Dynamic` as closely as its no-post-processing pipeline allows and produces no halo. Materials other than Neon, and any unrecognized material number, render the standard lit path and emit nothing.
 
 ## Physics
 
@@ -50,6 +54,7 @@ A Sphere uses its X value for all three axes. A Cylinder uses X for both X and Z
 | --- | --- | --- |
 | Anchored | boolean | A part that does not fall or move on its own. |
 | CanCollide | boolean | Whether other parts collide with it. |
+| CanRender | boolean | Turn this off to hide the part and its shadow. Collision and transparency stay as you set them. Defaults to true. |
 | CastShadow | boolean | Whether it casts a shadow. |
 | Mass | number | Read-only. The size cubed times the density, or 0 when `Massless`. |
 | Massless | boolean | Excludes the part from the assembly's mass. |

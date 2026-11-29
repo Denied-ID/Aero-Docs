@@ -252,12 +252,13 @@ Only `Studs` and `Inlet` change how a face draws. Every other value is stored as
 
 ```lua
 local part = Instance.new("Part")
-part.Material = Enum.Material.Neon
+part.Material = Enum.Material.Neon   -- 288, emits a fixed glow with no extra light
 
 if part.Material == Enum.Material.Neon then
-    print("glowing")
+    print("glowing")   -- true once Material is Neon; reads back as Enum.Material.Neon
 end
 
+print(Enum.Material.Neon.Value)      -- 288
 print(Enum.Material.Neon.EnumType)   -- Material
 ```
 
