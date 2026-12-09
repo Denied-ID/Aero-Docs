@@ -12,13 +12,15 @@ The Explorer sits on the right. It lists everything in the place as a tree. Righ
 
 Properties sits next to the Explorer. It shows the settings of whatever you selected. Change a number or a color and the viewport updates right away. Right click a value to copy it or reset it to the class default, and use the search box to find a row by name.
 
-Output runs along the bottom. Script errors and printed messages show up here. Double click a line that mentions a script and Studio jumps straight to it.
+Output runs along the bottom. Script errors and printed messages show up here, oldest or newest first, with a timestamp on each line by default. The header filters by text and turns each severity on and off with a colored count, and the menu at its right end sets the row order, copies or exports what you see, clears the view, and shows or hides the command bar. Double click a line that mentions a script and Studio jumps straight to it. The command bar underneath runs Luau right away. Pick the Edit, Server, or Client target, type a line, and press Enter. Shift+Enter starts a new line, Up and Down walk previous submissions, and command.help lists the built-in commands. Font size, row cap, timestamps, word wrap, and repeat collapsing sit on the Output page under Edit > Settings.
 
 The Insert palette hides on the left until you need it. Press Ctrl+I to open it, search for what you want, then drag it into the viewport or the Explorer.
 
-## The toolbar
+## The ribbon
 
-The top bar holds the tools you will use constantly.
+The fixed bar at the top is the ribbon. Its first row holds the File, Edit, Tools, View, and Test menus, Undo and Redo, the Home and View tabs, the playtest controls, your account, Help, and a chevron that collapses the bar to just that row. Drag the thin handle at its bottom edge to make it taller.
+
+The Home tab holds the clipboard actions, the Select, Move, Scale, and Rotate tools, grid and rotation snapping with their step sizes, and an Add dropdown for inserting objects. When the window is narrow, trailing groups move into a More menu instead of scrolling.
 
 Select, Move, Scale, and Rotate change how dragging behaves. Keys 1 through 4 switch between them fast.
 
@@ -46,7 +48,7 @@ Sometimes opening a file shows a Place Repaired message. It lists what Studio dr
 
 Cut, Copy, Paste, Paste Into, Duplicate, and Delete work the way you'd expect. Paste and Duplicate put copies next to the originals, while Paste Into drops the clipboard inside the selected object instead. Press F to frame the selected part in the viewport.
 
-To add something new, open the Insert palette and pick what you need. Parts and models go into the world, scripts open in the editor right away, and interface objects land where they belong on screen.
+To add something new, use the Add dropdown on the Home tab, or open the Insert palette and pick what you need. Parts and models go into the world, scripts open in the editor right away, and interface objects land where they belong on screen.
 
 ## View and settings
 

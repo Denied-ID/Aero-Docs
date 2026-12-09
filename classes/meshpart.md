@@ -4,6 +4,8 @@ A part whose shape comes from a mesh file.
 
 A `MeshPart` takes everything a [Part](part.md) has and swaps the box shape for a glTF mesh. Its size still controls placement and collision. The mesh controls what you see.
 
+Studio accepts up to 100,000 source triangles per mesh import. Double-sided materials do not count twice. Reduce larger meshes before importing them.
+
 ## Properties
 
 | Property | Type | What it does |

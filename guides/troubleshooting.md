@@ -10,7 +10,9 @@ Everything your scripts print, plus every script error, lands in Output along th
 
 Double click a line that mentions a script and Studio jumps straight to that line in the editor.
 
-If the viewport freezes during a test, read the red lines. The test stops at the first error, so fix the earliest one and run again. You can filter the panel to show only warnings and errors while you look.
+If the viewport freezes during a test, read the red lines. The test stops at the first error, so fix the earliest one and run again. The header buttons hide severities while you look, and the search box narrows the list to matching text.
+
+The bar at the bottom of the panel runs Luau right away, even while a test is paused. Pick where it runs (the edit session, the server, or the client during a playtest), type a line, and press Enter. Shift+Enter starts a new line, Up and Down walk previous submissions, and command.help lists the built-in commands such as command.clear.
 
 ## The crash dialog
 

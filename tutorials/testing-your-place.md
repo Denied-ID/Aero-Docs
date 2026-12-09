@@ -25,7 +25,7 @@ Pause (F7) freezes the simulation. While paused, the viewport shows the server's
 
 ## Both halves in one Output
 
-Prints and errors from the two halves land in the same Output panel, so a server script and a client script can be watched together while the test runs.
+Prints and errors from the two halves land in the same Output panel, so a server script and a client script can be watched together while the test runs. The panel clears when the test starts unless Clear output on Play or Run is off on the Output page under Edit > Settings. The command bar at the bottom can run a line on just one half. Pick Server or Client next to the input and press Enter.
 
 For timings, one report covers both sides.
 
@@ -41,4 +41,4 @@ The [Store](../services/store.md) sidecar plays along too. A test reads the plac
 
 - [Perf](../services/perf.md) (reading the report)
 - [Troubleshooting](../guides/troubleshooting.md) (when the test stops at a red line)
-- [Studio tour](../getting-started/studio-tour.md) (the rest of the toolbar)
+- [Studio tour](../getting-started/studio-tour.md) (the rest of the ribbon)

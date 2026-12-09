@@ -10,7 +10,7 @@ Open Studio and choose File > New. A new place opens with a flat baseplate.
 
 Press Ctrl+I to open the Insert palette, pick Part, and drag it into the viewport. Add two or three this way.
 
-Four toolbar tools change what a drag does, and keys 1 through 4 switch between them. Each one draws its handles in the part's own axes.
+The four transform tools on the Home tab change what a drag does, and keys 1 through 4 switch between them. Each one draws its handles in the part's own axes.
 
 | Tool | Key | The handles it draws |
 | --- | --- | --- |

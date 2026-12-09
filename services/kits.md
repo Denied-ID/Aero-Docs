@@ -36,7 +36,7 @@ The entries are saved with the place, so the list survives a round trip even whe
 
 ## The Kit Tray
 
-Open the Kit Tray with its toolbar button, or from View > Kit Tray. The tray lives in the left column under Insert Objects and lists both libraries as This Place and Global, each with a count. The search box filters the list. Studio watches both folders, so a kit saved by any means appears in the tray as soon as its file lands.
+Open the Kit Tray from View > Kit Tray. The tray lives in the left column under Insert Objects and lists both libraries as This Place and Global, each with a count. The search box filters the list. Studio watches both folders, so a kit saved by any means appears in the tray as soon as its file lands.
 
 Create Kit from Selection turns the selected Model, Folder, or Kit into a kit and writes it to the library under the name you type. Double-click a kit to insert it under the selection, or drag a row into the viewport or the Explorer to place it there.
 
