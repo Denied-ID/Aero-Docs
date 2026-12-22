@@ -6,6 +6,7 @@ Everything Luau scripts can access. New to Aero? Start with [Get started](../get
 
 | Symbol | About |
 | --- | --- |
+| [AudioBus](../classes/audiobus.md) | Groups sounds and nested buses under one Volume and Pitch. |
 | [Folder](../classes/folder.md) | A container that keeps the Explorer organized and can hold anything. |
 | [Frame](../classes/frame.md) | A box that holds other interface objects. |
 | [Humanoid](../classes/humanoid.md) | Makes a model walk, jump, and take damage. |
@@ -24,7 +25,11 @@ Everything Luau scripts can access. New to Aero? Start with [Get started](../get
 | [ScreenGui](../classes/screengui.md) | A layer of interface that covers the screen. |
 | [Script](../classes/script.md) | Luau code that runs on the server. |
 | [ScrollingFrame](../classes/scrollingframe.md) | A frame with a scrollable canvas inside it. |
+| [Sound](../classes/sound.md) | Plays an audio clip, in 2D or from a Part in 3D. |
+| [SpawnPoint](../classes/spawnpoint.md) | Marks where a character spawns. |
+| [Team](../classes/team.md) | A team players can be assigned to. |
 | [SpotLight](../classes/spotlight.md) | A cone of light. |
+| [SurfaceGui](../classes/surfacegui.md) | A layer of interface on one face of a part. |
 | [SurfaceLight](../classes/surfacelight.md) | A cone of light from one face of a part. |
 | [TextBox](../classes/textbox.md) | A field the player can type into. |
 | [TextButton](../classes/textbutton.md) | A button with a text label on it. |
@@ -32,6 +37,8 @@ Everything Luau scripts can access. New to Aero? Start with [Get started](../get
 | [Tween](../classes/tween.md) | One animated property change. |
 | [UICorner](../classes/uicorner.md) | Rounds the corners of the interface object it sits in. |
 | [UIGradient](../classes/uigradient.md) | Blends two colors across the interface object it sits in. |
+| [UIListLayout](../classes/uilistlayout.md) | Stacks the children of the interface object it sits in along one axis. |
+| [UIPadding](../classes/uipadding.md) | Insets the content area of the interface object it sits in. |
 | [UIStroke](../classes/uistroke.md) | Draws an outline around the interface object it sits in. |
 
 ## Services
@@ -47,11 +54,12 @@ Everything Luau scripts can access. New to Aero? Start with [Get started](../get
 | [ReplicatedStorage](../services/replicatedstorage.md) | Content both sides need. |
 | [RunService](../services/runservice.md) | The engine's clock, with signals for each step and queries about where the script is running. |
 | [ServerScriptService](../services/serverscriptservice.md) | Scripts and data that stay on the server. |
-| [SoundService](../services/soundservice.md) | Settings for music and ambience. |
+| [Audio](../services/audio.md) | Master volume for every sound. |
 | [StarterGui](../services/startergui.md) | The interface every player starts with. |
 | [StarterPack](../services/starterpack.md) | The contents every player's backpack starts with. |
 | [StarterPlayer](../services/starterplayer.md) | Client-side content that runs where it sits. |
 | [Store](../services/store.md) | Saves values with the place or with a player's Aero account, on the server. |
+| [Teams](../services/teams.md) | The teams in a place. |
 | [TweenService](../services/tweenservice.md) | Animates properties smoothly over time. |
 | [UserInputService](../services/userinputservice.md) | Keyboard and mouse input on the client. |
 | [Workspace](../services/workspace.md) | The place world. |

@@ -12,10 +12,16 @@ A `Player` is the engine's record of a connected client. It holds the player's i
 | Character | Instance or nil | The character in the world. Spawning sets it and losing the character clears it. Writing accepts any instance, with no check that it is a character. |
 | Backpack | Instance or nil | The container tools are copied into. Read-only, and updated from a child named `Backpack`. |
 | PlayerGui | Instance or nil | The container interface is copied into. Read-only, and updated from a child named `PlayerGui`. |
+| Team | Team or nil | The player's team. Server scripts assign it. Replicated to clients. |
+| SpawnGroup | string | SpawnPoint.Group used for this player's spawns. Empty follows the team name, then StarterPlayer.SpawnGroup. |
 
 ## Events
 
-A Player has only the shared Instance events. There is no `CharacterAdded` or `CharacterRemoving`. When a character arrives or goes away, the engine fires `Changed` with `"Character"`, which is the signal to watch.
+| Event | When it fires |
+| --- | --- |
+| TeamChanged | The player's Team changed, from a script or from replication. |
+
+There is no `CharacterAdded` or `CharacterRemoving`. When a character arrives or goes away, the engine fires `Changed` with `"Character"`, which is the signal to watch.
 
 ## Example
 

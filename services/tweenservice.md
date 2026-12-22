@@ -20,7 +20,7 @@ Animates properties smoothly over time.
 
 ## What can be tweened
 
-Only three kinds of target animate, which are a [Part](../classes/part.md), a [Humanoid](../classes/humanoid.md), and the [SoundService](soundservice.md). `Create` accepts any instance, so a tween on a Frame or a Model runs, fires `Completed`, and moves nothing.
+Only three kinds of target animate, which are a [Part](../classes/part.md), a [Humanoid](../classes/humanoid.md), and the [Audio](audio.md). `Create` accepts any instance, so a tween on a Frame or a Model runs, fires `Completed`, and moves nothing.
 
 On those targets, four value types are interpolated.
 

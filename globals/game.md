@@ -21,7 +21,7 @@ The root of the instance tree, and the way to reach every service.
 | `game:GetService("Nope")` | Raises `Nope is not a valid service name` |
 | `part:GetService("Players")` | Raises `GetService is only available on the DataModel (game)` |
 
-A place has all seventeen services. `GetService` returns the existing one, so calling it from many scripts is normal. If a service has been removed, the call builds a new one and parents it under `game`.
+A place has all eighteen services. `GetService` returns the existing one, so calling it from many scripts is normal. If a service has been removed, the call builds a new one and parents it under `game`.
 
 | Group | Services |
 | --- | --- |
@@ -30,7 +30,8 @@ A place has all seventeen services. `GetService` returns the existing one, so ca
 | Players and input | Players, UserInputService |
 | Scripts and sharing | ReplicatedStorage, RunService, ServerScriptService |
 | Interface content | StarterGui, StarterPlayer, StarterPack |
-| Sound | SoundService |
+| Audio | Audio |
+| Teams | Teams |
 | Content and data | Kits, Store, TweenService |
 
 Only services may sit directly under `game`. Moving anything else there raises an error that ends with `only services may live there`. Parts and models belong under Workspace. A service cannot be destroyed, reparented, or renamed, and `game` itself is protected the same way.

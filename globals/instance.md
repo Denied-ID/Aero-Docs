@@ -20,9 +20,11 @@ The class name must be one the engine can build on demand.
 | Players and input | Player, InputObject |
 | Networking | RemoteEvent, RemoteFunction |
 | Characters | Humanoid |
-| Interface | ScreenGui, Frame, TextLabel, TextButton, TextBox, ScrollingFrame, ImageLabel, UICorner, UIStroke, UIGradient |
+| Interface | ScreenGui, SurfaceGui, Frame, TextLabel, TextButton, TextBox, ScrollingFrame, ImageLabel, UICorner, UIStroke, UIGradient, UIListLayout, UIPadding |
 | Lights | PointLight, SpotLight, SurfaceLight |
 | Animation | Tween |
+| Audio | Sound, AudioBus |
+| Gameplay | SpawnPoint, Team |
 
 An unknown name raises `NotAClass is not a valid class name`. Workspace is created with the place and cannot be built again, so `Instance.new("Workspace")` raises it too.
 
@@ -129,8 +131,12 @@ Every instance sees every method. A method only works on the class it belongs to
 | IsKeyDown(keyCode) | UserInputService | Whether a key is held. |
 | IsMouseButtonPressed(button) | UserInputService | Whether a mouse button is held. |
 | Create(instance, info, properties) | TweenService | Builds a tween. |
-| Play() | Tween | Starts or resumes the tween. |
-| Pause() | Tween | Holds the tween where it is. |
+| Play() | Tween, Sound | Starts the tween, or starts or resumes the sound. |
+| Pause() | Tween, Sound | Holds the tween or sound where it is. |
+| Resume() | Sound | Resumes a paused sound on this client. |
+| Stop() | Sound | Stops the sound and resets its position. |
+| Preview() | Sound | Plays the sound in 2D on this client without changing Playing. |
+| StopPreview() | Sound | Stops a preview started by Preview. |
 | Cancel() | Tween | Stops the tween and leaves the property where it stopped. |
 | GetSunDirection() | Lighting | The direction the sun shines from. |
 | GetMoonDirection() | Lighting | The direction the moon shines from. |

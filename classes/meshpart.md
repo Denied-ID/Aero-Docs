@@ -4,14 +4,13 @@ A part whose shape comes from a mesh file.
 
 A `MeshPart` takes everything a [Part](part.md) has and swaps the box shape for a glTF mesh. Its size still controls placement and collision. The mesh controls what you see.
 
-Studio accepts up to 100,000 source triangles per mesh import. Double-sided materials do not count twice. Reduce larger meshes before importing them.
-
 ## Properties
 
 | Property | Type | What it does |
 | --- | --- | --- |
-| MeshId | string | Path to the mesh. It must end in `.gltf` or `.glb`, and values longer than 512 bytes are dropped. Setting it clears any mesh data already embedded in the part. Assigning a mesh resizes the part to the mesh's own dimensions. |
+| MeshId | string | Path to the mesh or an immutable content ID such as `aeroasset:42`. Paths must end in `.gltf` or `.glb`, and values longer than 512 bytes are dropped. Setting it clears any mesh data already embedded in the part. Assigning a mesh resizes the part to the mesh's own dimensions. |
 | DoubleSided | boolean | Draws back faces as well as front faces. |
+| TextureId | string | Optional base-color texture override using a content ID such as `aeroasset:43`. Leave it empty to use the mesh's embedded materials. |
 
 Both properties belong to MeshPart alone. A plain Part raises an error if you write them.
 

@@ -26,6 +26,14 @@ Publishing again is an update. Each publish becomes a new version, and the newes
 
 Aero Places (File > Aero Places) lists everything on your account with its latest version. Open downloads a local copy and opens it, and Save As... writes one wherever you want. Only you can download your places.
 
+## Linked meshes and textures
+
+When your place references local meshes or textures, the publish check offers to upload them and replace their paths with immutable `aeroasset:` content IDs. Game servers and players download that content from Aero instead of relying on files on your computer.
+
+Meshes can have at most 100,000 triangles. Textures larger than 4096x4096 are resized while preserving their aspect ratio. Base-color materials and embedded GLB textures are supported. Normal, metallic, roughness, and emission maps are not included.
+
+Trailers and audio previews follow the rules on the [media uploads](media-uploads.md) page.
+
 ## The Create page
 
 The Create page on the website is your management view. The Places tab lists everything you have published with its visibility, live player count, and visits.

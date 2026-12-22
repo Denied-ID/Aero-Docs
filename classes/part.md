@@ -34,19 +34,17 @@ A Sphere uses its X value for all three axes. A Cylinder uses X for both X and Z
 | Color | Color3 | The surface color. |
 | BrickColor | BrickColor | Reading returns the palette entry closest to `Color`. Writing also accepts a Color3. |
 | Transparency | number | 0 is solid, 1 is invisible. Not clamped. |
+| CanRender | boolean | Whether the part and its shadow are drawn. Collision is unchanged. |
+| TextureId | string | Texture image for all six faces. Use an immutable content ID such as `aeroasset:42`. |
 | Reflectance | number | How mirror-like the surface is. Not clamped. |
 | Metallic | number | Clamped from 0 to 1. |
 | Roughness | number | Clamped from 0 to 1. |
-| Material | Enum.Material | The surface material, by enum item, name, or number. `Enum.Material.Neon` (288) makes the part emissive; every other value renders the standard lit path. See Neon emission below. |
+| Material | Enum.Material | The surface material, by enum item, name, or number. |
 | Shape | Enum.PartType | The primitive shape. Also takes the strings `Block`, `Ball`, `Sphere`, `Cylinder`, `Wedge`, and `CornerWedge`. |
 
 `BrickColor` is only a view of `Color`. The part stores channels, not a palette number, so two palette colors with the same channels are indistinguishable when read back.
 
 `Shape` prefers the strings. The enum values for `Ball` and `Cylinder` are numbered differently from the stored shapes, so `Enum.PartType.Cylinder` gives you a sphere and `Enum.PartType.Ball` gives you a cylinder. [Enum](../globals/enum.md) holds the full list.
-
-### Neon emission
-
-Setting `Material` to `Enum.Material.Neon` (288) emits a fixed amount of light from the part's surface. The emission is a fixed multiple of the part's resolved color and surface tint, with no intensity property, and it is independent of the sun, ambient light, `CastShadow`, and any `PointLight`, `SpotLight`, or `SurfaceLight`. A Neon part stays visible in full darkness and uses none of the 16 dynamic light slots. Emission is proportional to opacity, so transparency still applies, and it honors face textures. With the `Dynamic` lighting technology, emission feeds the bloom post-processing for a halo; with `Compatibility`, emission is shaded to match `Dynamic` as closely as its no-post-processing pipeline allows and produces no halo. Materials other than Neon, and any unrecognized material number, render the standard lit path and emit nothing.
 
 ## Physics
 
@@ -54,7 +52,6 @@ Setting `Material` to `Enum.Material.Neon` (288) emits a fixed amount of light f
 | --- | --- | --- |
 | Anchored | boolean | A part that does not fall or move on its own. |
 | CanCollide | boolean | Whether other parts collide with it. |
-| CanRender | boolean | Turn this off to hide the part and its shadow. Collision and transparency stay as you set them. Defaults to true. |
 | CastShadow | boolean | Whether it casts a shadow. |
 | Mass | number | Read-only. The size cubed times the density, or 0 when `Massless`. |
 | Massless | boolean | Excludes the part from the assembly's mass. |
@@ -91,6 +88,35 @@ The faces are the same ones `Enum.NormalId` lists. Only `Studs` and `Inlet` surv
 A face set to `Studs` or `Inlet` draws that pattern on the part's real surface. It is flat on a Block, follows the incline of a Wedge or CornerWedge, and wraps around a Cylinder or Sphere.
 
 On a Sphere each surface slot owns the region facing it, so `TopSurface` covers the top cap and the six slots together cover the whole ball. Switching Shape keeps a face's setting, so studs configured on a block are still there after a round trip through another shape.
+
+## Clicking
+
+| Property | Type | What it does |
+| --- | --- | --- |
+| Clickable | boolean | Default false. Makes the brick respond to the pointer in game. |
+| ClickDistance | number | Studs. Default 20. How far the local character may be from the brick to hover or click it. |
+
+A clickable brick shows the pointer cursor while the mouse is over it and the local character is within ClickDistance. A nearer brick blocks the ray, so a clickable brick behind another brick is not hovered. Before a character exists, the camera position stands in for it on the client, and a click then fires only locally because the server checks clicks against the player's character.
+
+| Event | Callback arguments | When it fires |
+| --- | --- | --- |
+| Clicked | player | A left click, or a touch tap delivered as a mouse click, lands on the brick within ClickDistance. |
+| Hovered | player | The pointer starts hovering the brick. |
+| Unhovered | player | The pointer leaves the brick or leaves range. |
+
+Clicked fires on the clicking client at once and again on the server after a distance and rate check, so server scripts see it too. A click over an active GuiObject does not reach a brick. Hovered and Unhovered fire on the client only. Dragging the mouse more than 4 pixels while held does not count as a click.
+
+```lua
+local button = Instance.new("Part")
+button.Anchored = true
+button.Clickable = true
+button.ClickDistance = 30
+button.Parent = workspace
+
+button.Clicked:Connect(function(player)
+    print(player.Name .. " clicked the button")
+end)
+```
 
 ## Members
 

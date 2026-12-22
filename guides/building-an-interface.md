@@ -37,6 +37,20 @@ The two alignments are plain numbers, not enum items. [TextLabel](../classes/tex
 
 A [UICorner](../classes/uicorner.md) under any of them rounds the corners, and a [UIStroke](../classes/uistroke.md) draws an outline.
 
+## Stack things without counting pixels
+
+A [UIListLayout](../classes/uilistlayout.md) under a frame stacks its children down the frame, or across it, and re-stacks them when one is hidden or the frame resizes. Give each child a `LayoutOrder` to sort it, and a [UIPadding](../classes/uipadding.md) next to the list to keep the stack off the frame's edges.
+
+```lua
+local layout = Instance.new("UIListLayout", panel)
+layout.Padding = UDim.new(0, 8)
+
+local inset = Instance.new("UIPadding", panel)
+inset.PaddingLeft = UDim.new(0, 12)
+```
+
+With a list in the panel, children still center themselves on the cross axis with `AnchorPoint`, and an icon inside a row is an [ImageLabel](../classes/imagelabel.md) with a `lucide:` name rather than a file path.
+
 ## Make it answer
 
 Put a LocalScript under the ScreenGui, next to the things it drives. The copy in PlayerGui is what runs, and `script.Parent` finds the layer from inside it.
@@ -78,7 +92,7 @@ Three [ScreenGui](../classes/screengui.md) properties control a whole layer.
 
 ## Moving things
 
-[TweenService](../services/tweenservice.md) animates parts, humanoids, and SoundService, and nothing else. A tween built on a Frame runs, fires Completed, and moves nothing. Interface motion is a property write, so set `Position` or `Visible` from code and the object lands where you put it.
+[TweenService](../services/tweenservice.md) animates parts, humanoids, and Audio, and nothing else. A tween built on a Frame runs, fires Completed, and moves nothing. Interface motion is a property write, so set `Position` or `Visible` from code and the object lands where you put it.
 
 ## See also
 

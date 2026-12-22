@@ -8,6 +8,14 @@ You make places in Studio, add behavior with Luau scripts, and test it all with 
 
 A 64-bit Windows 10 or 11 PC. The install is per-user, inside your own profile, so it never asks for administrator rights and there is nothing else to install alongside it.
 
+## What you need on Linux
+
+A 64-bit Debian-family distribution such as Linux Mint or Ubuntu. Like on Windows, the install lives inside your own profile.
+
+The launcher and the apps are linked against Qt, whose core library needs `libb2.so.1`, which a fresh desktop install does not always ship. The Linux launcher ships with that library packed inside it and unpacks it on first start, and the Client and Studio bundles carry their own copy too, so there is nothing to install by hand.
+
+If the launcher or an app reports a missing shared library by name, install the package that provides that library with `sudo apt install <package>`, for example after finding the name with `apt search <library>`.
+
 ## Installing with Aero Setup
 
 1. On the Downloads page, press **Download for Windows**. That downloads a setup executable to your device.
