@@ -51,7 +51,7 @@ Everything Luau scripts can access. New to Aero? Start with [Get started](../get
 | [StarterGui](../services/startergui.md) | The interface every player starts with. |
 | [StarterPack](../services/starterpack.md) | The contents every player's backpack starts with. |
 | [StarterPlayer](../services/starterplayer.md) | Client-side content that runs where it sits. |
-| [Store](../services/store.md) | Saves values with the place, on the server. |
+| [Store](../services/store.md) | Saves values with the place or with a player's Aero account, on the server. |
 | [TweenService](../services/tweenservice.md) | Animates properties smoothly over time. |
 | [UserInputService](../services/userinputservice.md) | Keyboard and mouse input on the client. |
 | [Workspace](../services/workspace.md) | The place world. |

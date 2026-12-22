@@ -1,10 +1,10 @@
 # Saving data
 
-Values that outlast the session, stored beside the place.
+Values that outlast the session, either beside the place or with a player's Aero account.
 
-The [Store](../services/store.md) service keeps saved values with the place itself, in a sidecar file next to the place file. Both calls can only be run on the server, and a LocalScript that tries either raises an error.
+The [Store](../services/store.md) service runs on the server. A LocalScript that calls it raises an error.
 
-## Read with a default
+## Place values
 
 Get returns nil for a key that has no value yet.
 
@@ -14,25 +14,34 @@ local store = game:GetService("Store")
 local wins = store:Get("wins") or 0
 ```
 
-## Write when the value changes
-
-Set saves right away, and the store handles the disk on its own. It writes about two seconds after the last Set, at least every ten seconds while a script keeps setting, and it flushes anything pending at shutdown. A script can Set after every change and leave the writing to the store.
-
-The trade is small. A crash can lose up to ten seconds of changes, and never leaves a half-written file behind.
+Set saves right away and the store handles the disk. It writes about two seconds after the last Set, at least every ten seconds while a script keeps setting, and flushes pending changes at shutdown. A crash can lose up to ten seconds of changes, never a half-written file.
 
 ```lua
 store:Set("wins", wins + 1)
 ```
 
-## Keep players apart
+## Player saves
 
-Keys are one flat namespace for the whole place. When a value belongs to one player, put the UserId in the key.
+On a hosted server, pass the Player to save with the player's Aero account. Aero Cloud keeps the save for that account and place, so the player gets it back on any hosted server running the place.
+
+```lua
+local function saveWin(player)
+    local wins = store:Get(player, "wins") or 0
+    store:Set(player, "wins", wins + 1)
+end
+```
+
+Set writes to Aero Cloud at once. Get(player, key) loads the save when the player joins. A failed write raises an error and keeps the old value. A local server or a playtest has no Aero Cloud account save, so those calls raise an error there.
+
+## Other players on a local server
+
+On a local server, keys are flat for the whole place. Put the UserId in the key when a value belongs to one player.
 
 ```lua
 local key = player.UserId .. ":wins"
 ```
 
-Load it when the player joins, and remember that a script can miss a join that happened before it ran. Connect to `PlayerAdded` first, then walk the players already present.
+Connect to `PlayerAdded` first, then walk the players already present, or a script can miss an early join.
 
 ```lua
 local Players = game:GetService("Players")
@@ -50,9 +59,18 @@ for _, player in ipairs(Players:GetPlayers()) do
 end
 ```
 
+On a hosted server, pass the Player instead. The save loads on join and needs no UserId prefix.
+
+```lua
+local function load(player)
+    local wins = store:Get(player, "wins") or 0
+    print(player.Name, "has", wins, "wins")
+end
+```
+
 ## What a value can be
 
-A boolean, a number, a string, a Vector3, a CFrame, a Color3, or a table of those. Instances cannot be saved, and a table holding one raises an error. The limits are keys up to 256 bytes, 4096 keys, and 16 MiB of file.
+A boolean, a number, a string, a Vector3, a CFrame, a Color3, or a table of those. Instances cannot be saved, and a table holding one raises an error. Keys are limited to 256 bytes, 4096 keys and 16 MiB, per place or per account per place.
 
 ## Show it to the player
 
@@ -67,7 +85,7 @@ winsChanged:FireClient(player, wins)
 
 The client listens with `OnClientEvent` and draws what arrives.
 
-A playtest reads the place's saved values and writes to a temporary copy, so testing never changes the real save. [Testing your place](../tutorials/testing-your-place.md) covers the rest of what a test run does.
+A playtest reads the place's saved values and writes to a temporary copy, so testing never changes the real save. Account saves are not available in a playtest. [Testing your place](../tutorials/testing-your-place.md) covers the rest of what a test run does.
 
 ## See also
 

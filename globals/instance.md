@@ -134,9 +134,12 @@ Every instance sees every method. A method only works on the class it belongs to
 | Cancel() | Tween | Stops the tween and leaves the property where it stopped. |
 | GetSunDirection() | Lighting | The direction the sun shines from. |
 | GetMoonDirection() | Lighting | The direction the moon shines from. |
-| Get(key) | Store | Reads a saved value, on the server. |
-| Set(key, value) | Store | Writes a saved value, on the server. |
-| Keys() | Store | Every saved key, in alphabetical order, on the server. |
+| Get(key) | Store | Reads a saved place value, on the server. |
+| Get(player, key) | Store | Reads that player's saved account value, on the hosted server. |
+| Set(key, value) | Store | Writes a saved place value, on the server. |
+| Set(player, key, value) | Store | Writes that player's saved account value, on the hosted server. |
+| Keys() | Store | Every saved place key, in alphabetical order, on the server. |
+| Keys(player) | Store | Every saved key in that player's account save, in alphabetical order, on the hosted server. |
 | Report() | Perf | Writes timing lines to the Output. |
 | StageSeconds(stage) | Perf | The last completed frame's seconds for one stage. |
 | ScriptCost(name) | Perf | One script's cost as a table of runs and timings. |
